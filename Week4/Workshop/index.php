@@ -464,3 +464,4 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
 </body>
 </html>
+       
