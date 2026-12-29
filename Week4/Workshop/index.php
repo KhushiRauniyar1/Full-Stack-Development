@@ -3,7 +3,7 @@
 require_once __DIR__ . '/connect.php';
 require_once __DIR__ . '/functions.php';
 
-// Fetch resources and their category names from the database.
+// Fetch resources and their category names from database.
 $sql = "SELECT
             r.resource_id,
             r.title,
@@ -22,11 +22,12 @@ $stmt->execute();
 
 $rows = $stmt->fetchAll();
 
-// Convert database records into the format used by the existing functions.
+// Convert database records into course format.
 $featuredCourses = [];
 
 foreach ($rows as $row) {
     $featuredCourses[] = [
+        "id" => $row["resource_id"],
         "title" => $row["title"],
         "description" => $row["description"] ?? "",
         "image" => "",
@@ -40,7 +41,7 @@ foreach ($rows as $row) {
     ];
 }
 
-// Reusable functions from functions.php.
+// Reusable functions.
 $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
 $courseSummaries = getCourseSummaries($featuredCourses);
 $totalWeeks = getTotalWeeks($featuredCourses);
@@ -90,7 +91,9 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                     your knowledge and skills.
                 </p>
 
-                <a href="#resources" class="primary-btn">Explore Resources</a>
+                <a href="#resources" class="primary-btn">
+                    Explore Resources
+                </a>
             </div>
 
             <figure class="hero-image">
@@ -205,6 +208,21 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                                             </a>
                                         <?php endif; ?>
 
+                                        <!-- EDIT AND DELETE -->
+                                        <div class="resource-actions">
+
+                                            <a href="edit.php?id=<?= (int) $course['id'] ?>">
+                                                Edit
+                                            </a>
+
+                                            |
+
+                                            <a href="delete.php?id=<?= (int) $course['id'] ?>">
+                                                Delete
+                                            </a>
+
+                                        </div>
+
                                     </div>
 
                                 </article>
@@ -271,6 +289,21 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                                                 Read More →
                                             </a>
                                         <?php endif; ?>
+
+                                        <!-- EDIT AND DELETE -->
+                                        <div class="resource-actions">
+
+                                            <a href="edit.php?id=<?= (int) $course['id'] ?>">
+                                                Edit
+                                            </a>
+
+                                            |
+
+                                            <a href="delete.php?id=<?= (int) $course['id'] ?>">
+                                                Delete
+                                            </a>
+
+                                        </div>
 
                                     </div>
 
@@ -464,4 +497,3 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
 </body>
 </html>
-       
